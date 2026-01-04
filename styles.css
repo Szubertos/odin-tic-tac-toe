@@ -1,3 +1,83 @@
 body {
+    display: flex;
     background-color: grey;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#playerBoard {
+    display: flex;
+    border: 10px solid grey;
+}
+
+.playerID {
+    display: flex;
+    align-items: center;
+    width: 200px;
+    justify-content: space-between;
+}
+
+.playerLabel {
+    font-size: 20px;
+}
+
+.symbol {
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border: 0px;
+    border-radius: 5px;
+    color: black;
+    font-weight: bolder;
+    font-size: 30px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+#gameboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    height: 500px;
+    width: 500px;
+}
+
+.cell {
+    display: flex;
+    border: 5px solid pink;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+}
+
+#winbanner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    position: absolute;
+    text-align: center;
+    width: 600px;
+    height: 400px;
+    border: 0px;
+    border-radius: 20px;
+    background-color: white;
+}
+
+#winbanner label {
+    font-size: 50px;
+    font-weight: bold;   
+}
+
+#winbanner button {
+    background-color: green;
+    border: 0px;
+    border-radius: 10px;
+    width: 200px;
+    height: 50px;
 }
