@@ -19,9 +19,18 @@ const game = (function () {
     playerTwo.setName(playerTwoName);
     document.getElementById("playerTwoName").textContent = playerTwoName;
     let currentPlayer = playerOne;
-    let boardSize = 9;
+    let boardSize = -1;
+    while (boardSize < 0 || boardSize > 16) {
+        boardSize = prompt("Please input board height&width");
+    }
+    boardSize = boardSize * boardSize;
     let boardTiles = [];
     let gameboard = document.getElementById("gameboard");
+    gameboard.style.fontSize = (120/(Math.sqrt(boardSize)))*3 + "px";
+    const playerOneBoard = document.getElementById("playerOneName").parentElement;
+    const playerTwoBoard = document.getElementById("playerTwoName").parentElement;
+    playerOneBoard.classList.add("activePlayer");
+    gameboard.style.gridTemplateColumns = "repeat("+Math.sqrt(boardSize)+", 1fr)";
     for (let i=0; i<boardSize; i++) {
         boardTiles[i] = 'CLEAR';
         const gameTile = document.createElement("div");
@@ -31,13 +40,19 @@ const game = (function () {
         gameTile.addEventListener("click", function(event){
             console.log("click");
             event.preventDefault();
-            inputSymbol(currentPlayer.symbol, gameTile.id);
-            gameTile.textContent = currentPlayer.symbol;
-            if (currentPlayer == playerOne) {
-                currentPlayer = playerTwo;
-            } else {
-                currentPlayer = playerOne;
-            }
+            if (boardTiles[gameTile.id] == "CLEAR") {
+                inputSymbol(currentPlayer.symbol, gameTile.id);
+                gameTile.textContent = currentPlayer.symbol;
+                if (currentPlayer == playerOne) {
+                    currentPlayer = playerTwo;
+                    playerTwoBoard.classList.add("activePlayer");
+                    playerOneBoard.classList.remove("activePlayer");
+                } else {
+                    currentPlayer = playerOne;
+                    playerOneBoard.classList.add("activePlayer");
+                    playerTwoBoard.classList.remove("activePlayer");            
+                }
+            }   
         })
         gameboard.appendChild(gameTile);
     }
@@ -70,7 +85,7 @@ const game = (function () {
         document.body.appendChild(winBanner);
     })
     function resetGame() {
-        for (let i=0; i<9; i++) {
+        for (let i=0; i<boardSize; i++) {
             let cell = document.getElementById(i);
             cell.textContent = "";
             boardTiles[i] = "CLEAR";
