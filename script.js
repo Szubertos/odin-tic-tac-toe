@@ -8,8 +8,7 @@ createPlayer.prototype.setName = function(newName) {
 };
 
 const game = (function () {
-    //let gameOver = false;
-    //let tileInputed = -1;
+    //creating players
     const playerOne = new createPlayer('O');
     let playerOneName = prompt("Please enter player One name");
     playerOne.setName(playerOneName);
@@ -19,6 +18,7 @@ const game = (function () {
     playerTwo.setName(playerTwoName);
     document.getElementById("playerTwoName").textContent = playerTwoName;
     let currentPlayer = playerOne;
+    //creating board
     let boardSize = -1;
     while (boardSize < 0 || boardSize > 16) {
         boardSize = prompt("Please input board height&width");
@@ -31,6 +31,7 @@ const game = (function () {
     const playerTwoBoard = document.getElementById("playerTwoName").parentElement;
     playerOneBoard.classList.add("activePlayer");
     gameboard.style.gridTemplateColumns = "repeat("+Math.sqrt(boardSize)+", 1fr)";
+    //filling board with cells
     for (let i=0; i<boardSize; i++) {
         boardTiles[i] = 'CLEAR';
         const gameTile = document.createElement("div");
@@ -38,7 +39,6 @@ const game = (function () {
         gameTile.setAttribute('id', i);
 
         gameTile.addEventListener("click", function(event){
-            console.log("click");
             event.preventDefault();
             if (boardTiles[gameTile.id] == "CLEAR") {
                 inputSymbol(currentPlayer.symbol, gameTile.id);
@@ -67,9 +67,8 @@ const game = (function () {
         }
     }
     const winGame = (function() {
-        console.log("win");
+        //creating pop up which informs the player that they won, and gives an option to restart the game
         const winBanner = document.createElement("div");
-        console.log(winBanner);
         winBanner.id="winbanner";
         const banner = document.createElement("label");
         banner.textContent = currentPlayer.name + " won!";
@@ -77,7 +76,6 @@ const game = (function () {
         resetBtn.textContent = "Reset Game";
         resetBtn.addEventListener("click", function(event) {
             event.preventDefault();
-            console.log("Reset");
             resetGame();
         })
         winBanner.appendChild(banner);
@@ -94,28 +92,10 @@ const game = (function () {
         winBanner.remove();
     }
 
-    /*while(gameOver == false) {
-        tileInputed = -1;
-        if (lastPlayer == 'X') {
-            while (tileInputed<0 || tileInputed>9) {
-                tileInputed = prompt("Input tile you want to click " + playerOneName);
-            }
-            inputSymbol('O', tileInputed);
-            lastPlayer = 'O';
-        } else {
-            while (tileInputed<0 || tileInputed>9) {
-                tileInputed = prompt("Input tile you want to click " + playerTwoName);
-            }
-            inputSymbol('X', tileInputed);
-            lastPlayer = 'X';
-        }
-    }*/
-
      return {inputSymbol, winGame};
 })();
 
 function checkWin(board, tile, height) {
-    console.log("tile" + tile);
     let symbol = board[tile];
 
     //check horizontal
@@ -129,7 +109,6 @@ function checkWin(board, tile, height) {
     if (rowUniform) {
         return true;
     }
-    console.log("check diagonal");
     //check vertical
     let columnUniform = true;
     let column = ((tile)%height)+1;
@@ -141,7 +120,6 @@ function checkWin(board, tile, height) {
     if (columnUniform) {
         return true;
     }
-    console.log("check diagonal");
     //check diagonal \
     let diagonal1Uniform = true;
     let tilesChecked = 0;
@@ -162,18 +140,12 @@ function checkWin(board, tile, height) {
     }
 
     //check diagonal /
-    console.log("check diagonal");
     if (tile == height*height-1 || tile == 0) {
         return false;
     }
     let diagonal2Uniform = true;
-    /*if(tile%(height-1)==0) {
-        
-    }*/
-
     tilesChecked = 0;
     for (let i=(height-1); i<=height*height-height; i+=height-1){
-        console.log("i " + i + " tilesChecked " + tilesChecked + " diagonal2 " + diagonal2Uniform);
         if (board[i] != symbol) {
             diagonal2Uniform = false;
         }
